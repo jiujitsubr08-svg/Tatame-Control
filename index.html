@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Elite Jiu-Jitsu Manager | Sistema Profissional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0a0c0f;
+      color: #eef2ff;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR MODERNA */
+    .sidebar {
+      width: 280px;
+      background: #111318;
+      backdrop-filter: blur(2px);
+      padding: 28px 20px;
+      border-right: 1px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #E4C580 0%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #D4AF37;
+      font-size: 28px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .menu button {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(30, 33, 44, 0.7);
+      border: none;
+      color: #e2e8f0;
+      border-radius: 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu button i {
+      width: 24px;
+      font-size: 1.2rem;
+    }
+
+    .menu button:hover {
+      background: #D4AF37;
+      color: #0a0c0f;
+      transform: translateX(4px);
+      box-shadow: 0 6px 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px 36px;
+      overflow-y: auto;
+      background: #0f1117;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #cbd5e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #dataAtual {
+      background: #1e1f2c;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #2d2f3e;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #141823;
+      padding: 24px 20px;
+      border-radius: 28px;
+      border: 1px solid #2a2e42;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      color: #D4AF37;
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card h1 {
+      font-size: 42px;
+      font-weight: 800;
+    }
+
+    /* SEÇÕES */
+    .section {
+      background: #131721;
+      padding: 28px;
+      border-radius: 28px;
+      margin-bottom: 28px;
+      border: 1px solid #252a3b;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .section h2 {
+      margin-bottom: 24px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid #D4AF37;
+      padding-left: 16px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      background: #0c0f17;
+      border: 1px solid #2c3144;
+      border-radius: 16px;
+      color: white;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    }
+
+    button.action {
+      background: linear-gradient(95deg, #D4AF37, #b48d2c);
+      color: #0a0c0f;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+
+    button.action:hover {
+      transform: scale(0.97);
+      filter: brightness(1.05);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #D4AF37;
+      color: #0f0f0f;
+      padding: 14px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #282e3f;
+      text-align: center;
+      background: #0f131c;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .pago {
+      background: #10b981;
+      color: white;
+      box-shadow: 0 0 4px #10b981;
+    }
+
+    .pendente {
+      background: #f59e0b;
+      color: #1e1b10;
+    }
+
+    .atrasado {
+      background: #ef4444;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* LOGIN */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, #0a0c12, #020304);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .login-box {
+      background: #131723;
+      padding: 48px 40px;
+      width: 400px;
+      border-radius: 48px;
+      border: 1px solid #D4AF37;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+    }
+
+    .login-box h1 {
+      color: #D4AF37;
+      margin-bottom: 32px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* botões internos tabelas */
+    .btn-sm {
+      background: #2d3348;
+      padding: 6px 14px;
+      border-radius: 30px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-sm:hover {
+      background: #D4AF37;
+      color: black;
+    }
+
+    @media(max-width: 800px) {
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px;
+      }
+      body {
+        flex-direction: column;
+      }
+      .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h1><i class="fa-solid fa-fist-raised"></i> JJ MASTER</h1>
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+    <button class="action" onclick="login()" style="width:100%"><i class="fa-solid fa-key"></i> Acessar Sistema</button>
+    <p style="margin-top:20px;font-size:13px;color:#aaa;text-align:center;">demo: admin / 123</p>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="logo">
+    <i class="fa-solid fa-shield-halbed"></i> 
+    <span>JIU-JITSU PRO</span>
+  </div>
+  <div class="menu">
+    <button onclick="mostrarTela('dashboard')"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+    <button onclick="mostrarTela('alunos')"><i class="fa-solid fa-users"></i> Alunos</button>
+    <button onclick="mostrarTela('financeiro')"><i class="fa-solid fa-coins"></i> Financeiro</button>
+    <button onclick="mostrarTela('presenca')"><i class="fa-solid fa-fingerprint"></i> Presença</button>
+    <button onclick="mostrarTela('graduacao')"><i class="fa-solid fa-ranking-star"></i> Graduação</button>
+    <button onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Sair</button>
+  </div>
+</div>
+
+<div class="content">
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="tela">
+    <div class="topbar">
+      <h1><i class="fa-solid fa-tachometer-alt"></i> Painel de Controle</h1>
+      <h3 id="dataAtual"></h3>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Total de Atletas</h3><h1 id="totalAlunos">0</h1></div>
+      <div class="card"><h3>Mensalidades Pendentes</h3><h1 id="pendentes">0</h1></div>
+      <div class="card"><h3>Receita Mensal (Pagos)</h3><h1 id="receita">R$ 0</h1></div>
+      <div class="card"><h3>Presenças Hoje</h3><h1 id="presencas">0</h1></div>
+    </div>
+    <div class="section">
+      <h2><i class="fa-regular fa-bell"></i> Aniversariantes do Mês</h2>
+      <ul id="aniversariantesList" style="list-style: none; padding-left: 0;"></ul>
+    </div>
+  </div>
+
+  <!-- ALUNOS -->
+  <div id="alunos" class="tela hidden">
+    <div class="section">
+      <h2><i class="fa-solid fa-user-plus"></i> Cadastrar Aluno</h2>
+      <input type="text" id="nome" placeholder="Nome completo">
+      <input type="text" id="telefone" placeholder="Telefone / WhatsApp">
+      <input type="date" id="nascimento">
+      <select id="faixa">
+        <optgroup label="Kids"><option>Faixa Branca</option><option>Cinza e Branca</option><option>Faixa Cinza</option><option>Amarela e Branca</option><option>Faixa Amarela</option><option>Laranja e Branca</option><option>Faixa Laranja</option><option>Verde e Branca</option><option>Faixa Verde</option></optgroup>
+        <optgroup label="Adulto"><option>Faixa Azul</option><option>Faixa Roxa</option><option>Faixa Marrom</option><option>Faixa Preta</option></optgroup>
+      </select>
+      <input type="number" id="mensalidade" placeholder="Valor da mensalidade (R$)" step="0.01">
+      <textarea id="observacoes" placeholder="Observações médicas / objetivos"></textarea>
+      <button class="action" onclick="cadastrarAluno()"><i class="fa-solid fa-save"></i> Cadastrar Aluno</button>
+    </div>
+    <div class="section">
+      <h2><i class="fa-solid fa-table-list"></i> Lista de Alunos</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead><tr><th>Nome</th><th>Faixa</th><th>Mensalidade</th><th>Ações</th></tr></thead>
+          <tbody id="listaAlunos"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINANCEIRO -->
+  <div id="financeiro" class="tela hidden">
+    <div class="section">
+      <h2><i class="fa-solid fa-chart-simple"></i> Fluxo Financeiro</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead><tr><th>Aluno</th><th>Mensalidade (R$)</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody id="listaFinanceiro"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESENÇA -->
+  <div id="presenca" class="tela hidden">
+    <div class="section">
+      <h2><i class="fa-solid fa-clock"></i> Marcar Presença</h2>
+      <select id="alunoPresenca"></select>
+      <button class="action" onclick="registrarPresenca()"><i class="fa-solid fa-check-double"></i> Registrar Presença Agora</button>
+      <div style="margin-top: 35px;">
+        <h3>Histórico de Presenças</h3>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead><tr><th>Aluno</th><th>Data/Hora</th></tr></thead>
+            <tbody id="listaPresenca"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADUAÇÃO -->
+  <div id="graduacao" class="tela hidden">
+    <div class="section">
+      <h2><i class="fa-solid fa-medal"></i> Promoção de Faixa</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead><tr><th>Aluno</th><th>Faixa Atual</th><th>Nova Faixa</th><th>Promover</th></tr></thead>
+          <tbody id="listaGraduacao"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Estrutura de dados robusta
+  let alunos = JSON.parse(localStorage.getItem('jj_alunos')) || [];
+  let presencas = JSON.parse(localStorage.getItem('jj_presencas')) || [];
+
+  function salvarDados() {
+    localStorage.setItem('jj_alunos', JSON.stringify(alunos));
+    localStorage.setItem('jj_presencas', JSON.stringify(presencas));
+  }
+
+  // verificação login
+  if(localStorage.getItem('jj_logado') === 'true') {
+    document.getElementById('loginScreen').style.display = 'none';
+  }
+
+  function login() {
+    const usuario = document.getElementById('usuario').value;
+    const senha = document.getElementById('senha').value;
+    if(usuario === 'admin' && senha === '123') {
+      localStorage.setItem('jj_logado', 'true');
+      document.getElementById('loginScreen').style.display = 'none';
+      atualizarSistema();
+      atualizarData();
+    } else {
+      alert('❌ Credenciais inválidas. Use admin / 123');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('jj_logado');
+    location.reload();
+  }
+
+  function mostrarTela(id) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function cadastrarAluno() {
+    const nome = document.getElementById('nome').value.trim();
+    if(!nome) return alert('Nome do aluno é obrigatório');
+    const novoAluno = {
+      id: Date.now(),
+      nome: nome,
+      telefone: document.getElementById('telefone').value,
+      nascimento: document.getElementById('nascimento').value,
+      faixa: document.getElementById('faixa').value,
+      mensalidade: parseFloat(document.getElementById('mensalidade').value) || 0,
+      observacoes: document.getElementById('observacoes').value,
+      statusPagamento: 'pendente',   // pago ou pendente
+      dataCadastro: new Date().toISOString()
+    };
+    alunos.push(novoAluno);
+    salvarDados();
+    limparFormAluno();
+    atualizarSistema();
+    alert(`✅ ${nome} matriculado com sucesso!`);
+  }
+
+  function limparFormAluno() {
+    document.getElementById('nome').value = '';
+    document.getElementById('telefone').value = '';
+    document.getElementById('nascimento').value = '';
+    document.getElementById('mensalidade').value = '';
+    document.getElementById('observacoes').value = '';
+  }
+
+  function excluirAluno(id) {
+    if(confirm('Remover este aluno permanentemente?')) {
+      alunos = alunos.filter(a => a.id !== id);
+      salvarDados();
+      atualizarSistema();
+    }
+  }
+
+  function marcarPago(id) {
+    const aluno = alunos.find(a => a.id === id);
+    if(aluno) {
+      aluno.statusPagamento = aluno.statusPagamento === 'pago' ? 'pendente' : 'pago';
+      salvarDados();
+      atualizarSistema();
+    }
+  }
+
+  function registrarPresenca() {
+    const select = document.getElementById('alunoPresenca');
+    const alunoNome = select.value;
+    if(!alunoNome) return alert('Selecione um aluno');
+    const now = new Date();
+    const dataStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR');
+    presencas.unshift({  // mais recente primeiro
+      id: Date.now(),
+      aluno: alunoNome,
+      data: dataStr,
+      timestamp: now.getTime()
+    });
+    salvarDados();
+    atualizarSistema();
+    alert(`✔️ Presença registrada para ${alunoNome}`);
+  }
+
+  function graduarAluno(id) {
+    const novaFaixaSelect = document.getElementById(`novaFaixa${id}`);
+    if(!novaFaixaSelect) return;
+    const novaFaixa = novaFaixaSelect.value;
+    const aluno = alunos.find(a => a.id === id);
+    if(aluno && novaFaixa) {
+      aluno.faixa = novaFaixa;
+      salvarDados();
+      atualizarSistema();
+      alert(`🎉 ${aluno.nome} agora é ${novaFaixa}!`);
+    }
+  }
+
+  function aniversariantesMes() {
+    const hoje = new Date();
+    const mesAtual = hoje.getMonth() + 1;
+    return alunos.filter(aluno => {
+      if(!aluno.nascimento) return false;
+      const parts = aluno.nascimento.split('-');
+      if(parts.length !== 3) return false;
+      const mesNasc = parseInt(parts[1], 10);
+      return mesNasc === mesAtual;
+    }).map(a => a.nome);
+  }
+
+  function atualizarSistema() {
+    // atualiza listas
+    const listaAlunosBody = document.getElementById('listaAlunos');
+    const financeiroBody = document.getElementById('listaFinanceiro');
+    const graduacaoBody = document.getElementById('listaGraduacao');
+    const selectPresenca = document.getElementById('alunoPresenca');
+    
+    listaAlunosBody.innerHTML = '';
+    financeiroBody.innerHTML = '';
+    graduacaoBody.innerHTML = '';
+    selectPresenca.innerHTML = '<option value="">-- Selecione aluno --</option>';
+    
+    let totalPendentes = 0;
+    let receitaTotal = 0;
+
+    alunos.forEach(aluno => {
+      const valorMensal = Number(aluno.mensalidade);
+      if(aluno.statusPagamento === 'pago') receitaTotal += valorMensal;
+      if(aluno.statusPagamento === 'pendente') totalPendentes++;
+
+      // tabela alunos
+      listaAlunosBody.innerHTML += `
+        <tr>
+          <td><strong>${aluno.nome}</strong><br><small style="color:#aaa">${aluno.telefone || '—'}</small></td>
+          <td><i class="fa-solid fa-belt"></i> ${aluno.faixa}</td>
+          <td>R$ ${valorMensal.toFixed(2)}</td>
+          <td><button class="btn-sm" onclick="excluirAluno(${aluno.id})"><i class="fa-regular fa-trash-can"></i> Excluir</button></td>
+        </tr>
+      `;
+
+      // financeiro
+      let statusClass = aluno.statusPagamento === 'pago' ? 'pago' : 'pendente';
+      let statusTexto = aluno.statusPagamento === 'pago' ? 'PAGO' : 'PENDENTE';
+      financeiroBody.innerHTML += `
+        <tr>
+          <td>${aluno.nome}</td>
+          <td>R$ ${valorMensal.toFixed(2)}</td>
+          <td><span class="badge ${statusClass}">${statusTexto}</span></td>
+          <td><button class="btn-sm" onclick="marcarPago(${aluno.id})"><i class="fa-solid fa-hand-holding-dollar"></i> ${aluno.statusPagamento === 'pago' ? 'Desmarcar' : 'Confirmar Pagamento'}</button></td>
+        </tr>
+      `;
+
+      // graduação
+      const opcoesFaixas = ['Faixa Branca','Faixa Azul','Faixa Roxa','Faixa Marrom','Faixa Preta'];
+      let selectOptions = opcoesFaixas.map(f => `<option ${aluno.faixa === f ? 'selected' : ''}>${f}</option>`).join('');
+      graduacaoBody.innerHTML += `
+        <tr>
+          <td>${aluno.nome}</td>
+          <td>${aluno.faixa}</td>
+          <td>
+            <select id="novaFaixa${aluno.id}" style="background:#111;padding:8px;">
+              ${selectOptions}
+            </select>
+          </td>
+          <td><button class="btn-sm" onclick="graduarAluno(${aluno.id})"><i class="fa-solid fa-arrow-up"></i> Promover</button></td>
+        </tr>
+      `;
+
+      selectPresenca.innerHTML += `<option value="${aluno.nome.replace(/"/g, '&quot;')}">${aluno.nome}</option>`;
+    });
+
+    // atualizar cards
+    document.getElementById('totalAlunos').innerText = alunos.length;
+    document.getElementById('pendentes').innerText = totalPendentes;
+    document.getElementById('receita').innerText = `R$ ${receitaTotal.toFixed(2)}`;
+    document.getElementById('presencas').innerText = presencas.length;
+
+    // Atualizar presenças tabela
+    const listaPresencaBody = document.getElementById('listaPresenca');
+    listaPresencaBody.innerHTML = '';
+    presencas.slice(0, 50).forEach(p => {
+      listaPresencaBody.innerHTML += `<tr><td>${p.aluno}</td><td>${p.data}</td></tr>`;
+    });
+
+    // aniversariantes
+    const aniversariantes = aniversariantesMes();
+    const anivList = document.getElementById('aniversariantesList');
+    if(anivList) {
+      if(aniversariantes.length === 0) anivList.innerHTML = '<li>🎂 Nenhum aniversariante este mês.</li>';
+      else {
+        anivList.innerHTML = aniversariantes.map(nome => `<li><i class="fa-solid fa-cake-candles"></i> ${nome}</li>`).join('');
+      }
+    }
+  }
+
+  function atualizarData() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('dataAtual').innerHTML = now.toLocaleDateString('pt-BR', options);
+  }
+
+  // verifica se já está logado para carregar dados
+  if(localStorage.getItem('jj_logado') === 'true') {
+    atualizarSistema();
+    atualizarData();
+    // set auto update relógio
+    setInterval(atualizarData, 60000);
+  } else {
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+
+  // tornar funções globais para onclick
+  window.cadastrarAluno = cadastrarAluno;
+  window.excluirAluno = excluirAluno;
+  window.marcarPago = marcarPago;
+  window.registrarPresenca = registrarPresenca;
+  window.graduarAluno = graduarAluno;
+  window.mostrarTela = mostrarTela;
+  window.logout = logout;
+  window.login = login;
+</script>
+</body>
+</html>
